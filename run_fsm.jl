@@ -117,13 +117,22 @@ function main()
     # Выполняем действие в зависимости от состояния
     if current_state == "S1"
         new_value = state_s1_json(db, current_value)
-        next_state = "S2"
+        # Определяем следующее состояние из S1 на основе значения (простой цикл)
+        # Используем остаток от деления на 3
+        idx = Int(floor(current_value)) % 3
+        if idx == 0
+            next_state = "S2"
+        elseif idx == 1
+            next_state = "S3"
+        else
+            next_state = "S4"
+        end
     elseif current_state == "S2"
         new_value = state_s2_julia(db, current_value)
-        next_state = "S3"
+        next_state = "S1"
     elseif current_state == "S3"
         new_value = state_s3_python(db, current_value)
-        next_state = "S4"
+        next_state = "S1"
     elseif current_state == "S4"
         new_value = state_s4_sqlite(db, current_value)
         next_state = "S1"
